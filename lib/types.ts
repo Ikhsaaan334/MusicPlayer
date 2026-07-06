@@ -8,6 +8,12 @@ export interface Track {
   artist: string;
   thumbnail: string | null;
   duration: number | null;
+  /** Comma-separated tags from YouTube metadata */
+  tags?: string;
+  /** Local file path for downloaded audio (relative to public) */
+  local_path?: string;
+  /** Whether the track has been downloaded locally */
+  is_downloaded?: boolean;
 }
 
 /** Raw hit from a YouTube search before persistence. */

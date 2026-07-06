@@ -17,6 +17,10 @@ export const tracks = sqliteTable('tracks', {
   thumbnail: text('thumbnail'),
   duration: integer('duration'),
   addedAt: integer('added_at').notNull(),
+  // NEW COLUMNS FOR ENHANCED FEATURES:
+  tags: text('tags'), // Comma-separated tags or JSON string from YouTube metadata
+  is_downloaded: integer('is_downloaded', { mode: 'boolean' }).default(false),
+  local_path: text('local_path'), // Local file path for downloaded audio
 });
 
 export const playlistTracks = sqliteTable(

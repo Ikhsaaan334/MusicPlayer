@@ -1,7 +1,8 @@
 // lib/api.ts
 import type { Playlist, SearchResult, Track } from '@/lib/types';
 
-async function json<T>(res: Response): Promise<T> {
+async function json<T>(resPromise: Promise<Response> | Response): Promise<T> {
+  const res = await resPromise;
   if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error ?? `HTTP ${res.status}`);
   return res.json() as Promise<T>;
 }
@@ -22,12 +23,13 @@ export const api = {
   getPlaylist: (id: string) =>
     json<{ playlist: Playlist; tracks: Track[] }>(fetch(`/api/playlists/${id}`)),
   renamePlaylist: (id: string, name: string) =>
-    fetch(`/api/playlists/${id}`, {
+    json<{ ok: boolean }>(fetch(`/api/playlists/${id}`, {
       method: 'PUT',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ name }),
-    }),
-  deletePlaylist: (id: string) => fetch(`/api/playlists/${id}`, { method: 'DELETE' }),
+    })),
+  deletePlaylist: (id: string) =>
+    json<{ ok: boolean }>(fetch(`/api/playlists/${id}`, { method: 'DELETE' })),
   addTrackToPlaylist: (id: string, track: SearchResult) =>
     fetch(`/api/playlists/${id}/tracks`, {
       method: 'POST',

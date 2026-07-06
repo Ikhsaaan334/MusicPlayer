@@ -8,7 +8,12 @@ export async function GET(req: Request) {
   try {
     const results = await searchYouTube(q);
     return NextResponse.json({ results });
-  } catch (e) {
-    return NextResponse.json({ error: (e as Error).message }, { status: 500 });
+  } catch (e: any) {
+    console.error("SEARCH ERROR:", e);
+    return NextResponse.json({ 
+      error: e?.message || String(e), 
+      stack: e?.stack,
+      stderr: e?.stderr
+    }, { status: 500 });
   }
 }
